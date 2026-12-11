@@ -1,0 +1,55 @@
+name: Pipeline CI/CD scripts de red
+
+# Disparador: se ejecuta en cada push a main y en cada pull request
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  # Etapa 1: lint (revisa sintaxis y estilo sin ejecutar el código)
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar flake8
+        run: pip install flake8
+      - name: Revisar sintaxis
+        run: flake8 validar_ip.py test_validar_ip.py
+        working-directory: 06-cicd
+
+  # Etapa 2: pruebas unitarias (solo corre si lint pasó)
+  test:
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar pytest
+        run: pip install pytest
+      - name: Ejecutar pruebas unitarias
+        run: pytest -v
+        working-directory: 06-cicd
+
+  # Etapa 3: release (solo si lint y test pasaron, y solo en main)
+  release:
+    needs: [lint, test]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publicar versión con etiqueta
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: >
+          gh release create "v1.${{ github.run_number }}"
+          06-cicd/validar_ip.py
+          --title "Versión 1.${{ github.run_number }}"
+          --notes "Publicada automáticamente tras pasar lint y pruebas."

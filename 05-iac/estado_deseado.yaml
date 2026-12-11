@@ -1,0 +1,16 @@
+# Estado deseado de la red de la sucursal (fuente de verdad)
+vlans:
+  - id: 10
+    nombre: datos
+  - id: 20
+    nombre: voz
+
+interfaces:
+  - nombre: GigabitEthernet0/1
+    modo: acceso
+    vlan: 10
+    ip: 192.168.10.1/24
+
+  - nombre: GigabitEthernet0/2
+    modo: trunk
+    vlans_permitidas: [10, 20]

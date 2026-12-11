@@ -1,0 +1,27 @@
+[
+  {
+    "tipo": "extra",
+    "elemento": "VLAN 30",
+    "esperado": "no existe",
+    "encontrado": "existe (invitados)"
+  },
+  {
+    "tipo": "valor",
+    "elemento": "GigabitEthernet0/2 vlans_permitidas",
+    "esperado": [
+      10,
+      20
+    ],
+    "encontrado": [
+      10,
+      20,
+      99
+    ]
+  },
+  {
+    "tipo": "extra",
+    "elemento": "GigabitEthernet0/3",
+    "esperado": "no aparece en el YAML",
+    "encontrado": "existe, apagada"
+  }
+]

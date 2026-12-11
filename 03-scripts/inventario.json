@@ -1,0 +1,7 @@
+[
+  {"nombre": "R-Matriz",   "ip": "10.0.1.1",    "tipo": "router", "sucursal": "Matriz"},
+  {"nombre": "SW-Norte",   "ip": "10.0.12.260", "tipo": "switch", "sucursal": "Norte"},
+  {"nombre": "R-Sur",      "ip": "10.0.3.1",    "tipo": "router", "sucursal": "Sur"},
+  {"nombre": "SW-Oriente", "ip": "10.0.4.2",    "tipo": "switch", "sucursal": "Oriente"},
+  {"nombre": "CAT8K-Sandbox", "ip": "10.10.20.48", "tipo": "router", "sucursal": "DevNet", "restconf_host": "10.10.20.48"}
+]

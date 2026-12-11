@@ -1,0 +1,55 @@
+[
+  {
+    "fecha_hora": "2026-12-10T20:56:33",
+    "host": "10.0.1.1",
+    "nombre": "R-Matriz",
+    "sucursal": "Matriz",
+    "estado_ssh": "ERROR: NetmikoTimeoutException: TCP connection to device failed.\n\nCommon causes of this problem are:\n1. Incorrect hostname or IP address.\n2. Wrong TCP port.\n3. Intermediate firewall blocking access.\n\nDevice settings: cisco_ios 10.0.1.1:22\n\n",
+    "estado_interfaces": null
+  },
+  {
+    "fecha_hora": "2026-12-10T20:56:43",
+    "host": "10.0.12.260",
+    "nombre": "SW-Norte",
+    "sucursal": "Norte",
+    "estado_ssh": "ERROR: IP inválida en el inventario",
+    "estado_interfaces": null
+  },
+  {
+    "fecha_hora": "2026-12-10T20:56:43",
+    "host": "10.0.3.1",
+    "nombre": "R-Sur",
+    "sucursal": "Sur",
+    "estado_ssh": "ERROR: NetmikoTimeoutException: TCP connection to device failed.\n\nCommon causes of this problem are:\n1. Incorrect hostname or IP address.\n2. Wrong TCP port.\n3. Intermediate firewall blocking access.\n\nDevice settings: cisco_ios 10.0.3.1:22\n\n",
+    "estado_interfaces": null
+  },
+  {
+    "fecha_hora": "2026-12-10T20:56:53",
+    "host": "10.0.4.2",
+    "nombre": "SW-Oriente",
+    "sucursal": "Oriente",
+    "estado_ssh": "ERROR: NetmikoTimeoutException: TCP connection to device failed.\n\nCommon causes of this problem are:\n1. Incorrect hostname or IP address.\n2. Wrong TCP port.\n3. Intermediate firewall blocking access.\n\nDevice settings: cisco_ios 10.0.4.2:22\n\n",
+    "estado_interfaces": null
+  },
+  {
+    "fecha_hora": "2026-12-10T20:57:03",
+    "host": "10.10.20.48",
+    "nombre": "CAT8K-Sandbox",
+    "sucursal": "DevNet",
+    "estado_ssh": "OK",
+    "estado_interfaces": {
+      "activas": [
+        "GigabitEthernet1",
+        "Loopback0",
+        "Loopback10",
+        "Loopback109",
+        "VirtualPortGroup0"
+      ],
+      "caidas": [
+        "GigabitEthernet2",
+        "GigabitEthernet3"
+      ]
+    },
+    "restconf": "ERROR: HTTP 401: credenciales RESTCONF incorrectas o ausentes"
+  }
+]
